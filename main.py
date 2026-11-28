@@ -1,19 +1,7 @@
 from app.models import TrainingSession, TrainingTracker, InvalidSessionError
-from app.storage import save_sessions , load_sessions
+from app.storage import save_sessions, load_sessions
 from app.analytics import average_accuracy, get_best_session
-session = TrainingSession("Neural Network",20, 94.5)
-print(session.info())
 
-tracker = TrainingTracker()
-session1 = TrainingSession("Neutral Network",20,94.5)
-session2 = TrainingSession("CNN",30,87.2)
-
-tracker.add_session(session1)
-tracker.add_session(session2)
-
-print(len(tracker.sessions))
-save_sessions(tracker.sessions)
-print(load_sessions())
 
 def show_menu():
     print("\n==============================")
@@ -27,68 +15,61 @@ def show_menu():
     print("6. Save & Exit")
 
 
-tracker = TrainingTracker()
+def main():
+    tracker = TrainingTracker()
 
-# Load previously saved sessions
-loaded_sessions = load_sessions()
+    for session in load_sessions():
+        tracker.add_session(session)
 
-for session in loaded_sessions:
-    tracker.add_session(session)
+    while True:
+        show_menu()
+        choice = input("Choose an option: ").strip()
 
+        if choice == "1":
+            try:
+                model = input("Model name: ").strip()
+                epochs = int(input("Epochs: "))
+                accuracy = float(input("Accuracy (0-100): "))
+                tracker.add_session(TrainingSession(model, epochs, accuracy))
+                print("Session added.")
+            except ValueError:
+                print("Please enter valid numbers for epochs and accuracy.")
+            except InvalidSessionError as error:
+                print(f"Invalid session: {error}")
 
-while True:
-    show_menu()
+        elif choice == "2":
+            if not tracker.sessions:
+                print("No sessions found.")
+            else:
+                for session in tracker.sessions:
+                    print(session.info())
 
-    choice = input("Choose an option: ")
+        elif choice == "3":
+            successful = tracker.get_successful_sessions()
+            if not successful:
+                print("No successful sessions found.")
+            else:
+                for session in successful:
+                    print(session.info())
 
-    if choice == "1":
-        try:
-            model = input("Model name: ")
-            epochs = int(input("Epochs: "))
-            accuracy = float(input("Accuracy: "))
+        elif choice == "4":
+            print(f"Average accuracy: {average_accuracy(tracker.sessions):.2f}%")
 
-            session = TrainingSession(model, epochs, accuracy)
-            tracker.add_session(session)
+        elif choice == "5":
+            if not tracker.sessions:
+                print("No sessions found.")
+            else:
+                print("Best session:")
+                print(get_best_session(tracker.sessions).info())
 
-            print("Session added!")
+        elif choice == "6":
+            save_sessions(tracker.sessions)
+            print("Sessions saved. Goodbye!")
+            break
 
-        except ValueError:
-            print("Please enter valid numbers for epochs and accuracy.")
-
-        except InvalidSessionError as error:
-            print(f"Invalid session: {error}")
-    elif choice == "2":
-        if not tracker.sessions:
-            print("No sessions found.")
         else:
-            for session in tracker.sessions:
-                print(session.info())
+            print("Invalid choice. Please choose 1-6.")
 
-    elif choice == "3":
-        successful = tracker.get_successful_sessions()
 
-        if not successful:
-            print("No successful sessions found.")
-        else:
-            for session in successful:
-                print(session.info())
-
-    elif choice == "4":
-        result = average_accuracy(tracker.sessions)
-        print(f"Average accuracy: {result:.2f}%")
-
-    elif choice == "5":
-        if not tracker.sessions:
-            print("No sessions found.")
-        else:
-            best = get_best_session(tracker.sessions)
-            print("Best session:")
-            print(best.info())
-
-    elif choice == "6":
-        save_sessions(tracker.sessions)
-        print("Sessions saved. Goodbye!")
-        break
-
-    else:
-        print("Invalid choice. Please choose 1-6.")
+if __name__ == "__main__":
+    main()
