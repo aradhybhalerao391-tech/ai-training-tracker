@@ -1,204 +1,87 @@
-# 🤖 AI Training Tracker
+# AI Training Tracker
 
-A Python-based CLI application for tracking and analyzing AI/ML model training sessions.
+A small Python command-line application for recording and reviewing manually entered model-training results.
 
-This project was built as a practical Python learning project to apply concepts such as **OOP, exceptions, modules, packages, JSON storage, generators, decorators, unit testing, virtual environments, Git, and GitHub**.
+> **Scope:** This is a Python/OOP and data-persistence learning project. It does not train machine-learning models or calculate metrics from datasets. Accuracy values are entered by the user.
 
-## 🚀 Features
+## Features
 
-* Add AI/ML training sessions
-* Store:
+- Record a model name, epoch count, and reported accuracy.
+- List saved training sessions.
+- Filter sessions with accuracy of at least 90%.
+- Calculate the mean recorded accuracy.
+- Find the session with the highest recorded accuracy.
+- Persist sessions locally as JSON.
+- Validate session fields with a custom exception.
 
-  * Model name
-  * Number of epochs
-  * Accuracy
-* View all training sessions
-* Filter successful sessions
-* Calculate average model accuracy
-* Find the best-performing model
-* Save training data locally using JSON
-* Load saved sessions when the application starts
-* Input validation with custom exceptions
-* Logging using a Python decorator
-* Generator for processing successful sessions
-* Unit tests for analytics functionality
+## Requirements
 
-## 🛠️ Technologies
+- Python 3.11 or newer
+- No third-party Python packages; the application uses the standard library.
 
-* **Python 3.11**
-* Object-Oriented Programming
-* JSON
-* `unittest`
-* Git
-* GitHub
-* Python Virtual Environment (`venv`)
-
-## 📁 Project Structure
-
-```text
-ai-training-tracker/
-│
-├── app/
-│   ├── __init__.py
-│   ├── models.py
-│   ├── storage.py
-│   ├── analytics.py
-│   └── utils.py
-│
-├── tests/
-│   └── test_analytics.py
-│
-├── main.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── sessions.json
-```
-
-> `sessions.json` is runtime data and is excluded from Git using `.gitignore`.
-
-## 🧠 Concepts Practiced
-
-### Object-Oriented Programming
-
-The project uses classes such as:
-
-```python
-TrainingSession
-TrainingTracker
-```
-
-The `TrainingSession` class represents an individual AI training run, while `TrainingTracker` manages multiple sessions.
-
-### Exception Handling
-
-The application uses:
-
-* `try`
-* `except`
-* `raise`
-* Custom exceptions
-
-Example:
-
-```python
-class InvalidSessionError(Exception):
-    pass
-```
-
-### JSON Storage
-
-Training sessions are converted into JSON data so they can be saved and loaded between program executions.
-
-### Generators
-
-The tracker provides a generator for retrieving successful training sessions without creating another complete list in memory.
-
-### Decorators
-
-A logging decorator is used to track when important functions start and finish executing.
-
-### Unit Testing
-
-The project includes tests using Python's built-in `unittest` framework.
-
-## ▶️ Running the Project
-
-### 1. Clone the repository
+## Run locally
 
 ```bash
 git clone https://github.com/aradhybhalerao391-tech/ai-training-tracker.git
-```
-
-### 2. Enter the project
-
-```bash
 cd ai-training-tracker
-```
-
-### 3. Create a virtual environment
-
-Windows:
-
-```bash
 python -m venv .venv
 ```
 
-### 4. Activate the virtual environment
+Activate the environment:
 
-```bash
-.venv\Scripts\activate
+**Windows PowerShell**
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 5. Install dependencies
-
+**macOS / Linux**
 ```bash
-pip install -r requirements.txt
+source .venv/bin/activate
 ```
 
-### 6. Run the application
+Run the application:
 
 ```bash
 python main.py
 ```
 
-## 🧪 Running Tests
+The application creates `sessions.json` in the working directory when sessions are saved. This file is local runtime data and is intentionally ignored by Git.
 
-Run:
+## Run tests
 
 ```bash
-python -m unittest discover
+python -m unittest discover -s tests -v
 ```
 
-## 📋 Example
-
-The application provides a menu similar to:
+## Project structure
 
 ```text
-==============================
-      AI TRAINING TRACKER
-==============================
-1. Add training session
-2. View all sessions
-3. View successful sessions
-4. Show average accuracy
-5. Show best session
-6. Save & Exit
+ai-training-tracker/
+├── app/
+│   ├── __init__.py
+│   ├── analytics.py
+│   ├── models.py
+│   ├── storage.py
+│   └── utils.py
+├── tests/
+│   └── test_analytics.py
+├── .gitignore
+├── main.py
+├── README.md
+└── requirements.txt
 ```
 
-A training session might look like:
+## Current limitations
 
-```text
-Neural Network | 20 epochs | 94.5% accuracy
-```
+- Metrics are manually entered; no ML framework or training pipeline is integrated.
+- The success threshold is currently fixed at 90%.
+- JSON storage is intended for a single-user local learning project, not concurrent or production use.
+- Test coverage is currently limited and should be expanded as the application evolves.
 
-## 🎯 Purpose
+## Learning goals
 
-The main purpose of this project was to move from learning Python concepts individually to applying them together in a working application.
+This project practices Python modules, classes, validation, exceptions, JSON serialization, decorators, generators, and basic unit testing.
 
-It serves as a foundation for building more advanced **AI/ML and data-processing projects**.
+## Author
 
-## 🔮 Future Improvements
-
-Possible future versions could include:
-
-* 📊 Training accuracy graphs
-* 🐼 Pandas integration
-* 🔢 NumPy-based analysis
-* 📈 Training history visualization
-* 🗄️ SQLite database support
-* 📁 CSV dataset support
-* 🧠 ML model performance comparison
-* 🌐 Web dashboard
-* 🔌 REST API
-* 🤖 Integration with real ML training workflows
-
-## 👨‍💻 Author
-
-**Aradhy Bhalerao**
-
-Student exploring **Python, Artificial Intelligence, Machine Learning, and Software Engineering**.
-
----
-
-⭐ If you find this project useful, feel free to explore the code and build upon it.
+Aradhy Bhalerao — student learning Python, machine learning, and software engineering.
